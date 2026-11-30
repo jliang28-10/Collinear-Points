@@ -27,8 +27,11 @@
  *  You may only use these methods on Point: compareTo(), slopeTo(),
  *  slopeOrder(), and toString(). You may use java.util.Arrays and
  *  java.util.ArrayList.
+ *
  ******************************************************************************/
+import java.util.*;
 public class BruteCollinearPoints {
+    private int numseg = 0;
 
     // TODO: add your instance variables here
 
@@ -41,6 +44,38 @@ public class BruteCollinearPoints {
      */
     public BruteCollinearPoints(Point[] points) {
         // TODO
+        if(points==null)
+            throw new IllegalArgumentException();
+
+        int a = points.length;
+        Point[] copy = new Point[a];
+        for(int i=0; i<a; i++){
+            if(points[i]==null)
+                throw new IllegalArgumentException();
+            copy[i]=points[i];
+
+        }
+        Array.sort(copy);
+        for(int i=0; i<a; i++){
+            if()
+        }
+        for(int i=0; i<a; i++){
+            if(points[i]==null)
+                throw new IllegalArgumentException();
+            for(int j=i+1; j<a; j++){
+                if(points[j]==null)
+                    throw new IllegalArgumentException();
+                for(int k = j+1; k<a; k++){
+                    if(points[k]==null)
+                        throw new IllegalArgumentException();
+                    for(int l=k+1; l<a; l++){
+                        if(points[l]==null)
+                            throw new IllegalArgumentException();
+                        if(points[i])
+                    }
+                }
+            }
+        }
     }
 
     /**

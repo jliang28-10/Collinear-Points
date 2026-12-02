@@ -64,34 +64,35 @@ public class FastCollinearPoints {
 
         }
         Arrays.sort(copy);
+
         for(int i=0; i<a-1; i++){
             if(copy[i].compareTo(copy[i+1])==0)
                 throw new IllegalArgumentException();
         }
         found = new ArrayList<>();
-        for(int i=0; i<a-2; i++){
-            Point[] copy2 = new Point[a];
-            for(int j=0; j<a; j++){
-                copy2[j]=copy[j];
-            }
-            copy2[i].slopeOrder();
-            double slop=copy2[i].slopeTo(copy2[i+1]);
+        for(int i=0; i<a-3; i++){
+            Point p= copy[i];
+            Point[] copy2 = Arrays.copyOf(copy,a);
+
+            Arrays.sort(copy2, p.slopeOrder());
+
+            double slop=p.slopeTo(copy2[1]);
             int run=1;
             Point end=null;
-            for(int j = i+2; j<a; j++){
-                if(slop==copy2[i].slopeTo(copy2[j]))
+            for(int j = 2; j<a; j++){
+                double slop2 = p.slopeTo(copy2[j]);
+                if(slop==slop2)
                     run++;
                 else{
-                    slop=copy2[i].slopeTo(copy2[j]);
+                    if(run>=3&&p.compareTo(copy2[j-run])<0)
+                        found.add(new LineSegment(p, copy2[j-1]));
+                    slop=slop2;
                     run=1;
-                    if(end!=null)
-                        found.add(new LineSegment(copy2[i], end));
                 }
-                if(run>=4){
-                    end = copy2[j];
-                }
-            }
 
+            }
+            if(run>=3&&p.compareTo(copy2[a-run])<0)
+                found.add(new LineSegment(p, copy2[a-1]));
         }
     }
 
